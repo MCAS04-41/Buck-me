@@ -7,8 +7,3 @@ Bots = ["Emil", "Mattia"]
 
 def neuer_spielstand():
     return
-
-print("Willkommen bei BuckMe!")
-
-print("Hallo Welt!")
-print("Hallo Welt!")
