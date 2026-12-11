@@ -6,4 +6,10 @@ Limit = 100000
 Bots = ["Emil", "Mattia"]
 
 def neuer_spielstand():
-    return
+    return {
+        "Konten": {
+            "Du": {"Bank": 95000, "Bargeld": 10000},
+            "Emil": {"Bank": 50000, "Bargeld": 5000},
+            "Mattia": {"Bank": 50000, "Bargeld": 5000}
+        },
+        "Verlauf"
