@@ -7,3 +7,5 @@ Bots = ["Emil", "Mattia"]
 
 def neuer_spielstand():
     return
+
+print("Willkommen bei BuckMe!")
