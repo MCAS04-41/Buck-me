@@ -12,3 +12,4 @@ def neuer_spielstand():
             "Emil": {"Bank": 50000, "Bargeld": 5000},
             "Mattia": {"Bank": 50000, "Bargeld": 5000}
         },
+        "Verlauf"
