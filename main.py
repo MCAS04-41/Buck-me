@@ -153,9 +153,9 @@ def anzeige(spiel, auswahl):
             print("Noch keine Transaktionen.")
         for zahlung in spiel["Verlauf"]:
 
-            print(f"{zahlung['Art']}")
-            print(f"{zahlung['Von']} an {zahlung['An']}")
-            print(f"{zahlung['Betrag']} Dollar, {zahlung['Status']}")
+            print(f"{zahlung["Art"]}")
+            print(f"{zahlung["Von"]} an {zahlung["An"]}")
+            print(f"{zahlung["Betrag"]} Dollar, {zahlung["Status"]}")
 
 def hauptprogramm():
         spiel = neuer_spielstand()
@@ -215,5 +215,4 @@ def hauptprogramm():
             else:
                 print("Ungültige Auswahl.")
 
-if __name__ == "__main__":
-    hauptprogramm()
+hauptprogramm()
