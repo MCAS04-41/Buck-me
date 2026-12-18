@@ -120,3 +120,13 @@ def bots_runde(spiel):
                 ziel = random.choice(empfaenger)
                 print(ueberweisen(spiel, ziel, bot, betrag))
 
+def betrag_eintragen():
+    while True:
+        eingabe = input("Ganze Dollar (0 = zurück): ").strip()
+
+    if eingabe.isdecimal():
+        return int(eingabe)
+
+    print("Bitte eine ganze Zahl ab 0 eingeben.")
+
+
