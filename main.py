@@ -41,4 +41,16 @@ def wartende_pruefen(spiel):
                 zahlung["Status"] = "Ausgeführt"
 
 
+def einzahlen(spiel, name, betrag):
+    konto = spiel["Konten"][name]
+    if betrag <= 0 or betrag > konto["Bargeld"]:
+        return "Betrag ungültig oder zu wenig Bargeld."
+    if konto["Bank"] + betrag > LIMIT:
+        return "Das Kontolimit beträgt 100000 Dollar."
+
+    konto["Bargeld"] -= betrag
+    konto["Bank"] += betrag
+    eintrag(spiel, "Einzahlung", name, name, betrag)
+    return "Geld eingezahlt."
+
 
