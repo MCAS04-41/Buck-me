@@ -89,4 +89,9 @@ def ueberweisen(spiel, von, an, betrag):
     wartende_pruefen(spiel)
     return( f"{von} an {an}: {betrag} Dollar, {zahlung['Status']}")
 
+def sparen(spiel, name, betrag):
+    konto = spiel["Konten"][name]
+
+    if betrag <= 0 or betrag > konto["Bank"]:
+        return "Betrag ungültig oder zu wenig Bankguthaben."
 
