@@ -1,9 +1,8 @@
 
-
 import random
 
-Limit = 100000
-Bots = ["Emil", "Mattia"]
+LIMIT = 100000
+BOTS = ["Emil", "Mattia"]
 
 def neuer_spielstand():
     return {
@@ -108,12 +107,12 @@ def bots_runde(spiel):
         maximum = min(5000, spiel["Konten"][bot]["Bank"])
 
         if aktion == "Warten" or maximum == 0:
-            print(f"{bot} setzen aus.")
+            print(f"{bot} setzt aus.")
         else:
             betrag = random.randint(1, maximum)
 
             if aktion == "Sparen":
-                print(sparen(spiel, bot))
+                print(sparen(spiel, bot, betrag))
             else:
                 empfaenger = ["Du", "Emil", "Mattia"]
                 empfaenger.remove(bot)
@@ -122,12 +121,14 @@ def bots_runde(spiel):
 
 def betrag_eintragen():
     while True:
-        eingabe = input("Ganze Dollar (0 = zurück): ").strip()
+        try:
+            betrag = int(input("Ganze Dollar (0 = zurück): "))
+            if betrag >= 0:
+                return betrag
+        except ValueError:
+            pass
 
-    if eingabe.isdecimal():
-        return int(eingabe)
-
-    print("Bitte eine ganze Zahl ab 0 eingeben.")
+        print("Bitte eine ganze Zahl ab 0 eingeben.")
 
 
 def anzeige(spiel, auswahl):
@@ -152,7 +153,67 @@ def anzeige(spiel, auswahl):
             print("Noch keine Transaktionen.")
         for zahlung in spiel["Verlauf"]:
 
+            print(f"{zahlung['Art']}")
+            print(f"{zahlung['Von']} an {zahlung['An']}")
+            print(f"{zahlung['Betrag']} Dollar, {zahlung['Status']}")
 
+def hauptprogramm():
+        spiel = neuer_spielstand()
+        print("Willkommen bei BuckMe!")
+        print("Dein Account heisst Du. Kein Speichern des Spielstands.")
 
+        while True:
+            print("1 Übersicht")
+            print("2 Bargeld einzahlen")
+            print("3 Bargeld abheben")
+            print("4 Geld überweisen")
+            print("5 Buck Yourself / Family Savings")
+            print("6 Transaktionsverlauf")
+            print("7 Bot-Runde")
+            print("0 Beenden")
 
+            auswahl = input("Auswahl: ").strip()
 
+            if auswahl == "0":
+                break
+
+            elif auswahl in ["1", "6"]:
+                anzeige(spiel, auswahl)
+
+            elif auswahl == "7":
+                bots_runde(spiel)
+
+            elif auswahl in ["2", "3", "4", "5"]:
+                if auswahl == "4":
+                    ziel = input("Empfänger: Emil oder Mattia (0 = zurück): ")
+                    ziel = ziel.strip().title()
+
+                    if ziel not in BOTS:
+                        print("Abgebrochen: kein gültiger Empfänger.")
+                        continue
+
+                betrag = betrag_eintragen()
+
+                if betrag == 0:
+                    continue
+
+                if auswahl == "2":
+                    print(einzahlen(spiel, "Du", betrag))
+
+                elif auswahl == "3":
+                    print(abheben(spiel, "Du", betrag))
+
+                elif auswahl == "4":
+                    print(ueberweisen(spiel, "Du", ziel, betrag))
+
+                elif auswahl == "5":
+                    antwort = input("Nicht rückholbar! Sparen? (ja/nein): ")
+
+                    if antwort.strip().lower() == "ja":
+                        print(sparen(spiel, "Du", betrag))
+
+            else:
+                print("Ungültige Auswahl.")
+
+if __name__ == "__main__":
+    hauptprogramm()
