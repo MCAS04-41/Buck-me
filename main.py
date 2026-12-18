@@ -101,3 +101,14 @@ def sparen(spiel, name, betrag):
 
     wartende_pruefen(spiel)
     return f"{name} hat {betrag} Dollar dauerhaft gespart."
+
+def bots_runde(spiel):
+    for bot in BOTS:
+        aktion = random.choice(["Senden", "Sparen", "Warten"])
+        maximum = min(5000, spiel["Konten"][bot]["Bank"])
+
+        if aktion == "Warten" or maximum == 0:
+            print(f"{bot} setzen aus.")
+        else:
+            betrag = random.randint(1, maximum)
+
