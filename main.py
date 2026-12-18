@@ -17,9 +17,28 @@ def neuer_spielstand():
     }
 
 
-spiel = neuer_spielstand()
+def eintrag(spiel, art, von, an, betrag, status="Ausgeführt"):
+    zahlung = {
+        "Art": art,
+        "Von": von,
+        "An": an,
+        "Betrag": betrag,
+        "Status": status
+    }
+    spiel["Verlauf"].append(zahlung)
+    return zahlung
 
-print("Willkommen bei BuckMe!")
-print(spiel["Konten"]["Du"])
+
+def wartende_pruefen(spiel):
+    # Für jedes Konto die ältesten wartenden Zahlungen zuerst prüfen.
+    for name, konto in spiel["Konten"].items():
+        for zahlung in spiel["Verlauf"]:
+            if zahlung["An"] == name and zahlung["Status"] == "Ausstehend":
+                if konto["Bank"] + zahlung["Betrag"] > LIMIT:
+                    break
+
+                konto["Bank"] += zahlung["Betrag"]
+                zahlung["Status"] = "Ausgeführt"
+
 
 
