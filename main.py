@@ -130,3 +130,17 @@ def betrag_eintragen():
     print("Bitte eine ganze Zahl ab 0 eingeben.")
 
 
+def anzeige(spiel, auswahl):
+    if auswahl == "1":
+        for name, konten in spiel["Konten"].items():
+            print(f"{name}")
+            print(f"Bank: {konten['Bank']}Dollar")
+            print(f"Betrag: {konten['Betrag']}Dollar")
+
+            offen = 0
+
+            for zahlung in spiel["Verlauf"]:
+                if zahlung["An"] == name and zahlung["Status"] == "Ausstehend"
+                    offen += zahlung["Betrag"]
+
+
