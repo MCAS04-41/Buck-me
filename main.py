@@ -150,6 +150,7 @@ def anzeige(spiel, auswahl):
     else:
         if not spiel["Verlauf"]:
             print("Noch keine Transaktionen.")
+        for zahlung in spiel["Verlauf"]:
 
 
 
