@@ -54,3 +54,31 @@ def einzahlen(spiel, name, betrag):
     return "Geld eingezahlt."
 
 
+
+def abheben(spiel, name, betrag):
+    konto = spiel["Konten"][name]
+
+    if betrag <= 0 or betrag > konto["Bank"]:
+        return "Betrag ungültig oder zu wenig Bankguthaben."
+
+    konto["Bank"] -= betrag
+    konto["Bargeld"] += betrag
+    eintrag(spiel, "Einzahlung", name, name, betrag)
+
+    wartende_pruefen(spiel)
+    return "Geld abgehoben"
+
+
+
+def ueberweisen(spiel, von, an, betrag):
+    if von not in spiel["Konten"] or an not in spiel["Konten"]:
+        return "Dieses Konto gibt es nicht."
+    if von == an:
+        return "Wähle eine anderen Empfänger."
+
+    konto = spiel["Konten"][von]
+
+    if betrag <= 0 or betrag > konto["Bank"]:
+        return "Betrag ungültig oder zu wenig Bankguthaben."
+
+
