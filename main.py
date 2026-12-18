@@ -18,15 +18,15 @@ def neuer_spielstand():
 
 
 def eintrag(spiel, art, von, an, betrag, status="Ausgeführt"):
-        zahlung = {
+    zahlung = {
         "Art": art,
         "Von": von,
         "An": an,
         "Betrag": betrag,
         "Status": status
     }
-spiel["Verlauf"].append(zahlung)
-return zahlung
+    spiel["Verlauf"].append(zahlung)
+    return zahlung
 
 
 def wartende_pruefen(spiel):
@@ -81,12 +81,12 @@ def ueberweisen(spiel, von, an, betrag):
     if betrag <= 0 or betrag > konto["Bank"]:
         return "Betrag ungültig oder zu wenig Bankguthaben."
 
-konto["Bank"] -= betrag
-zahlung = eintrag(
+    konto["Bank"] -= betrag
+    zahlung = eintrag(
     spiel, "Überweisung", von, an, betrag, "Austehend"
-)
+    )
 
-wartende_pruefen(spiel)
-print( f"{von} an {an}: {betrag} Dollar, {zahlung['Status']}")
+    wartende_pruefen(spiel)
+    return( f"{von} an {an}: {betrag} Dollar, {zahlung['Status']}")
 
 
