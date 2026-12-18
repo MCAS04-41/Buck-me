@@ -1,4 +1,4 @@
-print("Willkommen bei BuckMe!")
+
 
 import random
 
@@ -132,15 +132,26 @@ def betrag_eintragen():
 
 def anzeige(spiel, auswahl):
     if auswahl == "1":
-        for name, konten in spiel["Konten"].items():
+        for name, konto in spiel["Konten"].items():
             print(f"{name}")
-            print(f"Bank: {konten['Bank']}Dollar")
-            print(f"Betrag: {konten['Betrag']}Dollar")
+            print(f"Bank: {konto['Bank']} Dollar")
+            print(f"Bargeld: {konto['Bargeld']} Dollar")
 
             offen = 0
-
             for zahlung in spiel["Verlauf"]:
-                if zahlung["An"] == name and zahlung["Status"] == "Ausstehend"
+                if zahlung["An"] == name and zahlung["Status"] == "Ausstehend":
                     offen += zahlung["Betrag"]
+
+            print(f"Ausstehende Eingänge: {offen} Dollar")
+
+        print(f"\nFamily Savings: {spiel['Sparen']} Dollar")
+        print("Dieses Geld kann niemand zurückholen.")
+
+    else:
+        if not spiel["Verlauf"]:
+            print("Noch keine Transaktionen.")
+
+
+
 
 
