@@ -112,3 +112,11 @@ def bots_runde(spiel):
         else:
             betrag = random.randint(1, maximum)
 
+            if aktion == "Sparen":
+                print(sparen(spiel, bot))
+            else:
+                empfaenger = ["Du", "Emil", "Mattia"]
+                empfaenger.remove(bot)
+                ziel = random.choice(empfaenger)
+                print(ueberweisen(spiel, ziel, bot, betrag))
+
