@@ -95,3 +95,9 @@ def sparen(spiel, name, betrag):
     if betrag <= 0 or betrag > konto["Bank"]:
         return "Betrag ungültig oder zu wenig Bankguthaben."
 
+    konto["Bank"] -= betrag
+    spiel["Sparen"] += betrag
+    eintrag(spiel, "Buck yourself", name, "Family Savings", betrag)
+
+    wartende_pruefen(spiel)
+    return f"{name} hat {betrag} Dollar dauerhaft gespart."
